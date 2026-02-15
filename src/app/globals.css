@@ -1,0 +1,361 @@
+@import url('https://fonts.googleapis.com/css2?family=Pirata+One&family=Inter:wght@400;500;600;700;900&display=swap');
+
+@import "tailwindcss";
+
+@theme inline {
+  --color-sea-dark: #0a0e1a;
+  --color-sea-deep: #0f1729;
+  --color-sea-mid: #162040;
+  --color-straw-hat: #f5c518;
+  --color-straw-hat-dark: #d4a010;
+  --color-marine-blue: #1a73e8;
+  --color-haki-red: #dc2626;
+  --color-haki-crimson: #991b1b;
+  --color-devil-purple: #7c3aed;
+  --color-mera-orange: #f97316;
+  --color-mera-flame: #ef4444;
+  --color-ope-blue: #06b6d4;
+  --color-ope-glow: #22d3ee;
+  --color-gomu-pink: #ec4899;
+  --color-gold: #fbbf24;
+  --color-parchment: #f0e6c8;
+  --color-parchment-dark: #d4c4a0;
+  --color-ink-brown: #3d2612;
+  --font-pirata: 'Pirata One', cursive;
+  --font-inter: 'Inter', sans-serif;
+}
+
+/* Global Resets */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--color-sea-dark);
+  color: #ffffff;
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-sea-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-straw-hat);
+  border-radius: 3px;
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+
+/* Poneglyph Drop */
+@keyframes poneglyph-drop {
+  0% {
+    transform: translateY(-120vh) rotate(-5deg);
+    opacity: 0;
+  }
+
+  60% {
+    transform: translateY(10px) rotate(1deg);
+    opacity: 1;
+  }
+
+  80% {
+    transform: translateY(-5px) rotate(-0.5deg);
+  }
+
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* DON! slam */
+@keyframes don-slam {
+  0% {
+    transform: scale(5) rotate(-10deg);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(0.9) rotate(2deg);
+    opacity: 1;
+  }
+
+  70% {
+    transform: scale(1.1) rotate(-1deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Screen shake */
+@keyframes screen-shake {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  10% {
+    transform: translate(-5px, -3px);
+  }
+
+  20% {
+    transform: translate(5px, 3px);
+  }
+
+  30% {
+    transform: translate(-3px, 5px);
+  }
+
+  40% {
+    transform: translate(3px, -5px);
+  }
+
+  50% {
+    transform: translate(-5px, 2px);
+  }
+
+  60% {
+    transform: translate(5px, -2px);
+  }
+
+  70% {
+    transform: translate(-2px, 5px);
+  }
+
+  80% {
+    transform: translate(2px, -3px);
+  }
+
+  90% {
+    transform: translate(-3px, 3px);
+  }
+}
+
+/* Lightning crackle */
+@keyframes lightning-crackle {
+
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  5% {
+    opacity: 1;
+  }
+
+  10% {
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.8;
+  }
+
+  20% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  55% {
+    opacity: 1;
+  }
+
+  60% {
+    opacity: 0.3;
+  }
+
+  65% {
+    opacity: 0;
+  }
+
+  80% {
+    opacity: 0;
+  }
+
+  85% {
+    opacity: 0.7;
+  }
+
+  90% {
+    opacity: 0;
+  }
+}
+
+/* Sailing ship */
+@keyframes ship-bob {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  25% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+
+  75% {
+    transform: translateY(8px) rotate(-2deg);
+  }
+}
+
+/* Wave animation */
+@keyframes wave-move {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Fire ember float */
+@keyframes ember-float {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-80px) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Ope Room scan */
+@keyframes room-scan {
+  0% {
+    transform: scale(0);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* Poster flip */
+@keyframes poster-flip {
+  0% {
+    transform: perspective(600px) rotateY(180deg);
+    opacity: 0;
+  }
+
+  100% {
+    transform: perspective(600px) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+/* Score roll up */
+@keyframes score-roll {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Glow pulse */
+@keyframes glow-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.3), 0 0 40px rgba(251, 191, 36, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(251, 191, 36, 0.6), 0 0 80px rgba(251, 191, 36, 0.3);
+  }
+}
+
+/* Sink animation */
+@keyframes sink {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(100px) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+/* Utility classes */
+.animate-screen-shake {
+  animation: screen-shake 0.5s ease-out;
+}
+
+.animate-don-slam {
+  animation: don-slam 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+}
+
+.animate-poneglyph-drop {
+  animation: poneglyph-drop 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-poster-flip {
+  animation: poster-flip 0.8s ease-out forwards;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.animate-ship-bob {
+  animation: ship-bob 3s ease-in-out infinite;
+}
+
+.animate-ember-float {
+  animation: ember-float 1.5s ease-out forwards;
+}
+
+.animate-room-scan {
+  animation: room-scan 1s ease-out forwards;
+}
+
+.animate-sink {
+  animation: sink 1s ease-in forwards;
+}
+
+/* Background sea pattern */
+.sea-bg {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(26, 115, 232, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(124, 58, 237, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(6, 182, 212, 0.06) 0%, transparent 50%),
+    linear-gradient(180deg, #0a0e1a 0%, #0f1729 50%, #162040 100%);
+}
+
+/* Parchment texture for wanted posters */
+.parchment-bg {
+  background-color: #f0e6c8;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.02) 0px, rgba(0, 0, 0, 0.02) 2px, transparent 2px, transparent 4px),
+    radial-gradient(circle at center, transparent 50%, rgba(139, 69, 19, 0.3) 100%),
+    radial-gradient(circle at 20% 80%, rgba(139, 69, 19, 0.1) 0%, transparent 20%);
+  box-shadow: inset 0 0 20px rgba(139, 69, 19, 0.2), 0 10px 20px rgba(0, 0, 0, 0.4);
+}
